@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#3ddc97">
+  <meta name="description" content="摸鱼一下 - 19 款单手可玩的休闲小游戏，免登录，成绩本地保存。">
+  <title>摸鱼一下 - 休闲游戏站</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+</head>
+<body>
+  <div id="app" class="home">
+    <header class="home-header">
+      <div class="home-header-top">
+        <div class="home-logo"><img src="assets/img/logo.svg" alt="">摸鱼一下</div>
+        <button class="home-random" data-random type="button">🎲 随机一局</button>
+      </div>
+      <input class="home-search" data-search-input type="search" placeholder="搜索游戏，例如：贪吃蛇" autocomplete="off" enterkeyhint="search">
+    </header>
+
+    <nav class="chips scroll-x" data-chips aria-label="游戏分类"></nav>
+
+    <section class="recent-section" data-recent-section>
+      <div class="section-head">
+        <h2 class="section-title">最近游玩</h2>
+        <span class="section-sub">接着玩</span>
+      </div>
+      <div class="recent-row scroll-x" data-recent></div>
+    </section>
+
+    <main data-categories></main>
+
+    <div class="empty-tip" data-empty hidden>没找到匹配的游戏，换个词试试</div>
+
+    <footer class="home-footer">
+      成绩保存在本机浏览器，免登录，随时可玩。<br>
+      摸鱼有风险，点击需谨慎。
+    </footer>
+  </div>
+
+  <script type="module">
+    import { HomeApp } from './assets/js/ui/HomeApp.js';
+    HomeApp.mount(document.getElementById('app'));
+  </script>
+</body>
+</html>

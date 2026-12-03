@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#3ddc97">
+  <title>别踩白块 - 摸鱼一下</title>
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/game-shell.css">
+</head>
+<body>
+  <div id="app" class="game-shell"></div>
+  <script type="module">
+    import { GameShell } from '../../assets/js/ui/GameShell.js';
+    GameShell.mount('piano', document.getElementById('app'));
+  </script>
+</body>
+</html>

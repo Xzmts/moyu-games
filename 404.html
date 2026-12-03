@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#3ddc97">
+  <title>页面走丢了 - 摸鱼一下</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <style>
+    .lost {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-4);
+      padding: var(--sp-5);
+      text-align: center;
+    }
+    .lost h1 { font-size: 24px; }
+    .lost p { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="lost">
+    <h1>页面走丢了</h1>
+    <p>这个地址没有游戏，马上带你回大厅…</p>
+    <a class="btn btn-primary" id="home" href="./index.html">返回首页</a>
+  </div>
+
+  <script>
+    (function () {
+      // GitHub Pages 仓库子路径场景: /repo/任意路径 -> /repo/index.html
+      // 若部署在站点根域名，pathname 第一段通常不是仓库名，此时用 ./index.html
+      var parts = window.location.pathname.split('/').filter(Boolean);
+      var home = './index.html';
+      if (parts.length > 0 && window.location.pathname.indexOf('/games/') === -1) {
+        home = '/' + parts[0] + '/index.html';
+      }
+      document.getElementById('home').href = home;
+      setTimeout(function () {
+        window.location.replace(home);
+      }, 2500);
+    })();
+  </script>
+</body>
+</html>

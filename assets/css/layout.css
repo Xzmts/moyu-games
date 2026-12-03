@@ -1,0 +1,217 @@
+/**
+ * layout.css - 首页布局
+ */
+
+.home {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+  padding-bottom: calc(var(--sab) + var(--sp-6));
+}
+
+/* ---------- Header ---------- */
+
+.home-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-hud);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: calc(var(--sat) + var(--sp-3)) var(--sp-4) var(--sp-3);
+}
+
+.home-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.home-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.home-logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.home-random {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: 36px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--brand) 14%, #ffffff);
+  color: var(--brand-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.home-random:active {
+  background: color-mix(in srgb, var(--brand) 26%, #ffffff);
+}
+
+.home-search {
+  display: block;
+  width: 100%;
+  height: 42px;
+  margin-top: var(--sp-3);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.home-search:focus {
+  border-color: var(--brand);
+  background: var(--surface);
+}
+
+.home-search::placeholder {
+  color: var(--muted);
+}
+
+/* ---------- Chips ---------- */
+
+.chips {
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.chip {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chip.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+/* ---------- 最近游玩 ---------- */
+
+.recent-section {
+  padding: 0 0 var(--sp-4);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-4) var(--sp-2);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.section-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.recent-row {
+  display: flex;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-4) var(--sp-2);
+  scroll-snap-type: x mandatory;
+}
+
+/* ---------- 分类区块 ---------- */
+
+.cat-section {
+  padding: 0 0 var(--sp-5);
+}
+
+.cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-4) var(--sp-2);
+}
+
+.cat-title {
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.cat-title::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+.cat-section[data-cat-section="puzzle"] .cat-title::before { background: var(--cat-puzzle); }
+.cat-section[data-cat-section="reaction"] .cat-title::before { background: var(--cat-reaction); }
+.cat-section[data-cat-section="adventure"] .cat-title::before { background: var(--cat-adventure); }
+
+.cat-count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  padding: 0 var(--sp-4);
+}
+
+.empty-tip {
+  padding: var(--sp-6) var(--sp-4);
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Footer ---------- */
+
+.home-footer {
+  padding: var(--sp-5) var(--sp-4);
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (min-width: 560px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 820px) {
+  .card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
