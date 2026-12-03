@@ -337,8 +337,10 @@ class BubbleGame extends GameBase {
   _findHit(shot) {
     var threshold = (2 * R - 1) * (2 * R - 1);
     for (var r = 0; r < this.rows.length; r++) {
-      if (shot.y < TOP_Y + r * ROW_H - 2 * R) continue;
-      if (shot.y > TOP_Y + r * ROW_H + 2 * R) break;
+      var rowY = TOP_Y + r * ROW_H;
+      // 子弹在该行下方 -> 继续往更靠下的行找；已越过该行上方 -> 后面的行更靠下，可停止
+      if (shot.y > rowY + 2 * R) continue;
+      if (shot.y < rowY - 2 * R) break;
       var cells = this.rows[r].cells;
       for (var c = 0; c < cells.length; c++) {
         if (cells[c] < 0) continue;
