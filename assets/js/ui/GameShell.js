@@ -56,7 +56,8 @@ export const GameShell = {
     var game;
     try {
       // 相对于本模块 assets/js/ui/ -> 站点根需回退三级
-      var mod = await import('../../../games/' + id + '/game.js');
+      // ?v=2 用于部署后强制刷新浏览器/CDN 缓存（改代码后递增此版本号）
+      var mod = await import('../../../games/' + id + '/game.js?v=2');
       game = mod.default;
     } catch (err) {
       showFatal(root, '游戏载入失败', '资源可能尚未就绪，请稍后重试或返回大厅');
